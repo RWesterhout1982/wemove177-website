@@ -313,6 +313,15 @@ fieldset.radio small{color:var(--ink-soft);font-size:.8rem}
 .pola::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(236,125,31,.55);border-radius:2px}
 .pola .cap{overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:900px){.pola-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.pola .cap{font-size:.82rem}}
+/* roald dahl link-kaart */
+.card.rdlink{background:var(--orange);overflow:hidden}
+.card.rdlink .body{padding-right:300px}
+.card.rdlink .tag{background:var(--navy);color:#fff}
+.card.rdlink p,.card.rdlink .meta{color:#fff}
+.card.rdlink .meta svg{color:var(--navy)}
+.card.rdlink .btn-o{background:var(--navy)}
+.rdmascot{position:absolute;right:10px;bottom:0;width:280px}
+@media (max-width:820px){.card.rdlink .body{padding-right:30px;padding-bottom:200px}.rdmascot{width:200px;right:50%;transform:translateX(50%)}}
 /* team strip */
 .team{padding-block:90px;background:var(--navy-deep)}
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
@@ -586,6 +595,9 @@ const PUBQUIZ={id:'pubquiz',start:'2027-02-06',end:'2027-02-06',type:'Pubquiz',t
   time:'Inloop vanaf 19:15',place:'Tennis Maasdam, Polderdijk 8, 3299 LN Maasdam',price:'€ 15,- p.p.',
   text:'Verzamel je slimste vrienden, collega\'s of buren en strijd mee om de titel. Teams van 3 tot 6 personen, maximaal 60 deelnemers.',mode:'quiz',max:60,min:3,teamMax:6,pp:15};
 const ACTIES=[PUBQUIZ,
+ {id:'roalddahl',start:'2026-12-01',end:'2027-04-23',type:'OBS Roald Dahl × WeMove',title:'Heel OBS Roald Dahl loopt de Mini Roparun!',
+  time:'December t/m 23 april 2027',place:"OBS Roald Dahl",price:'',
+  text:'Een schooljaar lang, in vier hoofdstukken: de kerstactie, de flessenjacht, het echte verhaal en op 23 april de Mini Roparun tijdens de Koningsspelen. Lees alles op de speciale pagina.',mode:'link',href:'/roalddahl/'},
  {id:'seuter',start:'2026-11-13',end:'2026-11-13',type:'Actie',title:'Seuter Bingo',
   time:'Inloop 18:45 · aanvang 19:30',place:"'s-Gravendeelse IJsclub",price:'Gratis entree',
   text:'De IJsclub organiseert een Seuter Bingo en de helft van de opbrengst gaat naar WeMove. Maximaal 60 plaatsen, leuke prijzen en 2× loterij.',
@@ -637,7 +649,7 @@ const ic={
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const list=document.getElementById('list');
-const up=ACTIES.filter(a=>P(a.end)>=today).sort((a,b)=>(b.mode==='quiz')-(a.mode==='quiz'));
+const up=ACTIES.filter(a=>P(a.end)>=today).sort((a,b)=>((b.mode==='quiz')*2+(b.mode==='link'))-((a.mode==='quiz')*2+(a.mode==='link')));
 if(!up.length) list.innerHTML='<p class="empty">Nieuwe acties volgen snel. Houd deze pagina in de gaten!</p>';
 up.forEach(a=>{
   const s=P(a.start), el=document.createElement('article');
@@ -667,6 +679,9 @@ up.forEach(a=>{
         <div class="qz-bar" aria-hidden="true"><i id="qzFill"></i></div>
         <div class="act"><button class="btn btn-o" data-open="pubquiz" id="qzBtn">Schrijf je team in</button></div>
       </div>`;
+  } else if(a.mode==='link'){
+    el.className='card big rdlink';
+    el.innerHTML=`<img class="rdmascot" src="/roalddahl/img/mascot-kroon.png" alt=""><div class="body"><span class="tag">${esc(a.type)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${meta}<div class="act"><a class="btn btn-o" href="${a.href}">Naar de Mini Roparun-pagina →</a></div></div>`;
   } else if(a.mode==='big'){
     el.className='card big';
     el.innerHTML=`<div class="body"><span class="tag">${esc(a.type)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${meta}<div class="act"><a class="btn btn-o" href="${DONATE}" target="_blank" rel="noopener">Doneer aan WeMove</a></div></div>`;

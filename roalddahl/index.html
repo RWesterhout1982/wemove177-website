@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini Roparun OBS Roald Dahl</title>
+<meta name="description" content="OBS Roald Dahl loopt samen met Roparun Team 177 WeMove de Mini Roparun. Alles over de vier hoofdstukken, de starttijden en hoe je kunt helpen.">
+<meta property="og:title" content="Wij lopen de Mini Roparun! · OBS Roald Dahl × WeMove">
+<meta property="og:description" content="Vier hoofdstukken, één groot feest op vrijdag 23 april 2027. Lees mee en help ons op weg!">
+<meta property="og:image" content="https://www.wemove177.nl/roalddahl/img/video-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&display=swap">
+<style>
+/* Layout: een "boek" in vier hoofdstukken. Navy WeMove-kaarten, oranje accenten, handgeschreven koppen zoals op de schoolflyers. */
+:root{
+  --navy:#282E62; --navy-deep:#1C2149; --orange:#EC7D1F; --orange-hot:#FF8F2E; --rust:#C15F12;
+  --sky:#5AA7DE; --paper:#F3F5FB; --card:#E9EDF8; --white:#FFFFFF; --ink:#1E2350; --ink-soft:#5A5F86; --muted:#B9BDDA;
+  --f:'Poppins',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --hand:'Caveat Brush','Comic Sans MS','Segoe Print',cursive;
+  --gl:max(18px,env(safe-area-inset-left,0px)); --gr:max(18px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.hand{font-family:var(--hand);font-weight:400;color:var(--orange);letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:700 1rem/1 var(--f);text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:1em 1.55em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 10px 26px -10px rgba(236,125,31,.8)}
+.btn-o:hover{background:var(--orange-hot);transform:translateY(-2px)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-n:hover{background:var(--navy-deep);transform:translateY(-2px)}
+.btn-w{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px rgba(40,46,98,.18)}
+.btn-w:hover{box-shadow:inset 0 0 0 2px var(--navy)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+
+/* top */
+.top{position:sticky;top:0;z-index:40;background:rgba(243,245,251,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(40,46,98,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .rd{height:46px;width:auto;border-radius:6px}
+.brand .sm{font-family:var(--hand);color:var(--rust);font-size:1.35rem;transform:rotate(-4deg)}
+.brand .wm{height:34px;width:auto}
+.top-actions{display:flex;gap:10px;align-items:center}
+.top .btn{padding:.7em 1.1em;font-size:.9rem}
+@media (max-width:760px){.brand .sm,.brand .wm,.top .back-txt{display:none}.brand .rd{height:40px}}
+
+/* hero */
+.hero{padding-block:26px 10px}
+.hero-card{position:relative;background:var(--navy);color:#fff;border-radius:34px;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;min-height:460px}
+.hero-card::before,.hero-card::after{content:"";position:absolute;border-radius:50%}
+.hero-card::before{width:16px;height:16px;background:#fff;left:56%;top:40px}
+.hero-card::after{width:26px;height:26px;background:var(--sky);left:52%;top:96px}
+.hero-txt{padding:48px 0 44px 48px;position:relative;z-index:2}
+.hero-txt .hand{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;display:block;margin-bottom:14px}
+.hero h1{font-weight:800;font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.hero h1 b{display:block;font-weight:900;font-size:clamp(3.6rem,9vw,6.4rem);line-height:.95;letter-spacing:-.03em}
+.hero h1 b.o{color:var(--orange)}
+.date-chip{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);font-weight:700;border-radius:999px;padding:.7em 1.3em;margin-top:22px}
+.date-chip i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-art{position:relative;min-height:340px}
+.sun{position:absolute;right:-90px;bottom:-110px;width:520px;height:520px;border-radius:50%;background:var(--orange)}
+.sun::after{content:"";position:absolute;inset:26px;border-radius:50%;border:3px dashed rgba(255,255,255,.75);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-art .mascot{position:absolute;right:10px;bottom:0;width:min(400px,92%);animation:bob 3.2s ease-in-out infinite;transform-origin:bottom center}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.gvr{position:absolute;right:26px;top:24px;width:136px;height:136px;border-radius:50%;background:#fff;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(10deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);z-index:3}
+.gvr .hand{font-size:2rem;line-height:.9;color:var(--rust)}
+.gvr small{font-weight:700;font-size:.68rem;line-height:1.15;margin-top:4px}
+@media (max-width:860px){
+  .hero-card::before,.hero-card::after{display:none}
+  .count{display:grid;grid-template-columns:1fr 1fr}
+  .cbox{min-width:0}
+  .hero-card{grid-template-columns:1fr}
+  .hero-txt{padding:34px 26px 8px}
+  .hero-art{min-height:300px}
+  .sun{right:50%;margin-right:-260px;bottom:-250px}
+  .hero-art .mascot{right:50%;transform:translateX(50%);width:300px;animation:none}
+  .gvr{width:110px;height:110px;right:18px;top:auto;bottom:200px}
+  .gvr .hand{font-size:1.6rem}
+}
+
+/* countdown strip */
+.count{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px auto 0;max-width:1120px}
+.cbox{background:#fff;border-radius:20px;padding:14px 20px;min-width:140px;text-align:center;box-shadow:0 1px 0 rgba(40,46,98,.06),0 14px 30px -22px rgba(40,46,98,.5)}
+.cbox b{display:block;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.05;font-variant-numeric:tabular-nums}
+.cbox small{font-size:.78rem;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.1em}
+
+/* section heads */
+section{padding-block:70px}
+.sh{max-width:760px;margin-bottom:34px}
+.sh .hand{font-size:clamp(1.6rem,3vw,2.1rem);display:block;color:var(--rust)}
+.sh h2{font-weight:800;font-size:clamp(2rem,4vw,2.9rem);letter-spacing:-.02em;color:var(--navy)}
+.sh p{color:var(--ink-soft);margin:12px 0 0}
+
+/* wat is */
+.what{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.player{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 30px 60px -28px rgba(28,33,73,.7)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000;width:100%;height:100%}
+.poster img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .5s}
+.poster:hover img{transform:scale(1.03)}
+.play{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(236,125,31,.6);animation:pulse 2s infinite}
+.play svg{width:36px;height:36px;margin-left:6px;color:#fff}
+@keyframes pulse{70%{box-shadow:0 0 0 24px rgba(236,125,31,0)}100%{box-shadow:0 0 0 0 rgba(236,125,31,0)}}
+.vlabel{position:absolute;left:18px;bottom:16px;background:#fff;color:var(--navy);font-weight:700;font-size:.85rem;border-radius:999px;padding:.4em .9em}
+.yt{display:block;margin-top:10px;font-size:.85rem;color:var(--ink-soft)}
+.facts{display:grid;gap:14px}
+.fact{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;background:#fff;border-radius:22px;padding:18px 20px;box-shadow:0 14px 30px -24px rgba(40,46,98,.5)}
+.fact .ic{width:56px;height:56px;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem}
+.fact .ic.o{background:var(--orange)}
+.fact h3{font-size:1.1rem;color:var(--navy)}
+.fact p{margin:4px 0 0;color:var(--ink-soft);font-size:.95rem;line-height:1.5}
+@media (max-width:860px){.what{grid-template-columns:1fr}}
+
+/* chapters (book) */
+.book{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 85% 10%,rgba(236,125,31,.25),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(90,167,222,.18),transparent 70%)}
+.book .wrap{position:relative}
+.book .sh h2{color:#fff}.book .sh p{color:#D6D9EC}.book .sh .hand{color:var(--orange)}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:30px}
+.pstep{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:16px;padding:10px 14px;text-decoration:none;color:#fff;border:2px solid transparent}
+.pstep .n{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center}
+.pstep b{display:block;font-size:.92rem;line-height:1.2}
+.pstep small{font-size:.78rem;color:var(--muted)}
+.pstep.now{background:var(--orange);border-color:#fff}
+.pstep.now small{color:#fff}
+.pstep.done .n{background:var(--sky);color:#fff}
+@media (max-width:760px){.progress{grid-template-columns:1fr 1fr}}
+.chapters{display:grid;gap:26px}
+.chap{display:grid;grid-template-columns:260px 1fr;background:#fff;color:var(--ink);border-radius:30px;overflow:hidden;scroll-margin-top:90px;position:relative}
+.chap .art{position:relative;background:var(--card);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;min-height:260px}
+.chap .art .big{position:absolute;top:-30px;left:14px;font-weight:900;font-size:13rem;line-height:1;color:rgba(40,46,98,.08)}
+.chap .art img{position:relative;width:92%;max-width:250px}
+.chap.c4 .art{background:var(--orange)}.chap.c4 .art .big{color:rgba(255,255,255,.22)}
+.chap .body{padding:30px 34px 32px;min-width:0}
+.ctag{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.status{display:inline-block;font-weight:800;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.35em .8em;margin-left:8px;background:var(--card);color:var(--navy)}
+.status.now{background:var(--orange);color:#fff;animation:blink 1.6s infinite}
+.status.done{background:var(--sky);color:#fff}
+@keyframes blink{50%{opacity:.6}}
+.chap h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--navy);margin:6px 0 4px}
+.chap .when{font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:8px;background:var(--paper);border-radius:999px;padding:.35em .9em;font-size:.9rem}
+.chap .when svg{width:16px;height:16px;color:var(--orange)}
+.chap p.lead{margin:14px 0 18px;color:var(--ink-soft)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--paper);border-radius:20px;padding:18px 20px}
+.panel.dark{background:var(--navy);color:#fff}
+.panel h4{margin:0 0 10px;font-family:var(--hand);font-weight:400;font-size:1.6rem;color:var(--rust);line-height:1.1}
+.panel.dark h4{color:var(--orange)}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.panel li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.93rem;line-height:1.45}
+.panel li b{display:block;color:var(--navy)}
+.panel.dark li b{color:#fff}
+.panel li span.k{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:800}
+.panel li span.k.x{background:#C8352B}
+.panel li span.k.o{background:var(--orange)}
+.kv{display:grid;gap:10px}
+.kv div small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.kv div b{font-weight:600;font-size:.95rem}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.grp{background:var(--paper);border-radius:18px;padding:14px 16px;border-top:5px solid var(--orange)}
+.grp small{font-weight:800;font-size:.75rem;letter-spacing:.08em;color:var(--orange);text-transform:uppercase}
+.grp b{display:block;color:var(--navy);line-height:1.25;margin-top:2px}
+.grp a{font-size:.82rem;font-weight:600;color:var(--navy)}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.dl{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--navy);background:var(--paper);border-radius:999px;padding:.55em 1em}
+.dl svg{width:16px;height:16px;color:var(--orange)}
+.dl:hover{background:var(--card)}
+@media (max-width:860px){.chap{grid-template-columns:1fr}.chap .art{min-height:200px}.chap .art img{max-width:210px}.cols,.groups{grid-template-columns:1fr}.chap .body{padding:24px 22px 26px}}
+
+/* schedule */
+.sched{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.slot{background:var(--paper);border-radius:18px;padding:14px;text-align:center}
+.slot b{display:block;font-size:1.5rem;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.slot span{font-size:.88rem;font-weight:600;color:var(--ink-soft)}
+.slot.live{background:var(--orange)}.slot.live b,.slot.live span{color:#fff}
+@media (max-width:860px){.sched{grid-template-columns:repeat(2,1fr)}}
+
+/* stempelkaart */
+.stamp-wrap{margin-top:20px;background:var(--navy);color:#fff;border-radius:24px;padding:22px}
+.stamp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stamp-head .hand{font-size:1.7rem;color:var(--orange)}
+.stamp-head small{color:var(--muted);font-size:.85rem}
+.stamps{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.45);background:transparent;color:#fff;font:700 .9rem var(--f);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;transition:transform .15s}
+.st:hover{transform:scale(1.08)}
+.st.on{border:0;background:var(--orange);animation:stp .35s cubic-bezier(.2,1.6,.4,1)}
+.st.on::after{content:"";position:absolute;inset:16%;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+@keyframes stp{from{transform:scale(1.9) rotate(-20deg);opacity:0}}
+.stamp-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.stamp-foot b{font-size:1.1rem}
+.stamp-foot button{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:.5em 1em;font:600 .85rem var(--f);cursor:pointer}
+@media (max-width:560px){.stamps{grid-template-columns:repeat(5,1fr)}}
+
+/* waarom */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.why-card{background:#fff;border-radius:28px;padding:30px;box-shadow:0 16px 40px -30px rgba(40,46,98,.6)}
+.why-card .who{display:inline-block;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:.35em .9em;background:var(--orange);color:#fff;margin-bottom:12px}
+.why-card .who.p{background:var(--navy)}
+.why-card h3{font-size:1.5rem;color:var(--navy);margin-bottom:8px}
+.why-card p{margin:0 0 10px;color:var(--ink-soft)}
+.why-card .quote{font-family:var(--hand);font-size:1.5rem;line-height:1.2;color:var(--rust);margin-top:14px}
+.km{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.km div{flex:1;min-width:120px;background:var(--paper);border-radius:18px;padding:14px;text-align:center}
+.km b{display:block;font-size:1.6rem;font-weight:900;color:var(--navy);line-height:1.1}
+.km small{font-size:.8rem;color:var(--ink-soft)}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+
+/* help */
+.help{background:linear-gradient(160deg,var(--orange),#D9631A);color:#fff;position:relative;overflow:hidden}
+.help::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3) 2px,transparent 3px) 0 0/18px 18px;opacity:.6}
+.help .sh h2{color:#fff}.help .sh .hand{color:var(--navy)}.help .sh p{color:#FFF1E4}
+.ways{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;position:relative;z-index:1}
+.way{background:#fff;color:var(--ink);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.way .n{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.way h3{font-size:1.25rem;color:var(--navy)}
+.way p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.don{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.qr{width:120px;height:120px;background:#fff;border-radius:14px;padding:8px;box-shadow:inset 0 0 0 2px var(--card)}
+.qr svg{width:100%;height:100%}
+.way .note{font-size:.8rem;color:var(--ink-soft)}
+@media (max-width:860px){.ways{grid-template-columns:1fr}}
+
+/* downloads */
+.dls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.doc{text-decoration:none;color:var(--navy);display:flex;flex-direction:column;gap:8px}
+.doc .th{aspect-ratio:1/1.414;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 16px 30px -22px rgba(40,46,98,.7);transition:transform .25s}
+.doc .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.doc:hover .th{transform:translateY(-4px) rotate(-1deg)}
+.doc b{font-size:.88rem;line-height:1.25}
+.doc small{font-size:.75rem;color:var(--ink-soft);font-weight:600}
+@media (max-width:860px){.dls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* to main site */
+.more{padding-block:20px 70px}
+.more-card{background:var(--navy);color:#fff;border-radius:34px;padding:40px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;position:relative;overflow:hidden}
+.more-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 40px)}
+.more-card>*{position:relative}
+.more-card img.wm{height:56px;width:auto;margin-bottom:16px}
+.more-card h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+.more-card p{color:#D6D9EC;margin:10px 0 0;max-width:52ch}
+.more-card .btns{display:flex;flex-direction:column;gap:12px}
+@media (max-width:860px){.more-card{grid-template-columns:1fr;padding:30px 24px}}
+
+footer{background:var(--navy-deep);color:var(--muted);padding-block:40px 44px;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .logos{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+footer .logos .rp{background:#fff;border-radius:12px;padding:8px 14px}
+footer .logos .rp img{height:34px;width:auto}
+footer .logos .rd{height:44px;border-radius:6px}
+footer a{color:#fff;font-weight:600}
+
+/* mobile sticky */
+.mbar{display:none}
+@media (max-width:760px){.mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(28,33,73,.94);backdrop-filter:blur(8px)}.mbar .btn{flex:1;padding:.9em .6em;font-size:.92rem}footer{padding-bottom:110px}}
+@media (max-width:860px){.count{display:grid;grid-template-columns:1fr 1fr}.cbox{min-width:0}}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Naar boven">
+      <img class="rd" src="img/roalddahl.png" alt="OBS Roald Dahl, openbare basisschool">
+      <span class="sm">samen met</span>
+      <img class="wm" src="img/wemove-dark.png" alt="WeMove, Roparun team 177">
+    </a>
+    <div class="top-actions">
+      <a class="btn btn-w" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="back-txt">WeMove-website</span></a>
+      <a class="btn btn-o" href="https://www.roparun.nl/teams/team-177-we-move/donate" target="_blank" rel="noopener">Doneer</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <div class="hero-txt">
+        <span class="hand">Roald Dahl schrijft een nieuw hoofdstuk</span>
+        <h1>Wij lopen de <b>Mini</b><b class="o">Roparun!</b></h1>
+        <span class="date-chip"><i></i>Vrijdag 23 april 2027 · Koningsspelen</span>
+        <div class="hero-ctas">
+          <a class="btn btn-o" href="#hoofdstukken">Lees de 4 hoofdstukken</a>
+          <a class="btn btn-w" href="#wat">Bekijk de video</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="sun"></div>
+        <div class="gvr"><span class="hand">De GVR</span><small>Grote<br>Vriendelijke<br>Run</small></div>
+        <img class="mascot" src="img/mascot-kroon.png" alt="De blauwe Roparun-mascotte met een kroon en een sportschoen, duim omhoog">
+      </div>
+    </div>
+    <div class="count" aria-live="polite">
+      <div class="cbox"><b id="cdDays">–</b><small>dagen tot de run</small></div>
+      <div class="cbox"><b>4</b><small>hoofdstukken</small></div>
+      <div class="cbox"><b>8</b><small>groepen lopen mee</small></div>
+      <div class="cbox"><b>550 km</b><small>loopt team WeMove</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="wat">
+  <div class="wrap">
+    <div class="sh"><span class="hand">Wat is dat eigenlijk?</span><h2>De Mini Roparun</h2>
+      <p>De echte Roparun is een estafette van ruim 500 kilometer, dag en nacht door. Wij doen het in het klein: rondjes rond het schoolplein, met de hele school. Bekijk de video en je snapt meteen waarom!</p></div>
+    <div class="what">
+      <div>
+        <div class="player" id="player">
+          <button class="poster" id="playBtn" type="button" aria-label="Speel de video over de Mini Roparun af">
+            <img src="img/video-poster.jpg" alt="" loading="lazy">
+            <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="vlabel">Rennen voor een glimlach · 4 min</span>
+          </button>
+        </div>
+        <span class="yt">Speelt hij niet af? <a href="https://youtu.be/cN3NLfq6CNk" target="_blank" rel="noopener">Bekijk de video op YouTube</a></span>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="ic">1×</span><div><h3>Rondjes lopen</h3><p>Elke groep loopt om de beurt zoveel mogelijk rondjes rond het schoolplein.</p></div></div>
+        <div class="fact"><span class="ic o">★</span><div><h3>Stempels sparen</h3><p>Elk rondje is één stempel op je eigen stempelkaart. Hoeveel haal jij er?</p></div></div>
+        <div class="fact"><span class="ic">♪</span><div><h3>Eerst opwarmen</h3><p>Elke groep begint met een warming-up op het Koningsspelenlied van Kinderen voor Kinderen.</p></div></div>
+        <div class="fact"><span class="ic o">♥</span><div><h3>Voor een goed doel</h3><p>Alles wat we ophalen gaat via team WeMove naar de Roparun, voor mensen met kanker.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="hoofdstukken">
+  <div class="wrap">
+    <div class="sh"><span class="hand">Ons verhaal in vier hoofdstukken</span><h2>Op weg naar de Mini Roparun</h2>
+      <p>Van december tot april bouwen we samen op naar de grote dag. Hier lees je per hoofdstuk wat er gebeurt en hoe je kunt helpen.</p></div>
+    <nav class="progress" id="progress" aria-label="Hoofdstukken"></nav>
+    <div class="chapters">
+
+      <article class="chap" id="h1" data-start="2026-12-16" data-end="2026-12-16">
+        <div class="art"><span class="big">1</span><img src="img/mascot-kerst.png" alt="De mascotte met een kerstmuts en een zuurstok"></div>
+        <div class="body">
+          <span class="ctag">Hoofdstuk 1 · December<span class="status"></span></span>
+          <h3>De kerstactie</h3>
+          <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woensdag 16 december 2026</span>
+          <p class="lead">Kerst is de tijd om iets voor een ander te doen. Daarom bedenkt elke groep een eigen actie en haalt daarmee geld op voor de Roparun.</p>
+          <div class="groups">
+            <div class="grp"><small>Groep 1 t/m 4</small><b>Kerstliedjes op het plein</b><p style="margin:6px 0 8px;font-size:.85rem;color:var(--ink-soft)">Kom luisteren, zing mee en doe een gift.</p><a href="pdf/1a-kerstactie-groep-1-tm-4.pdf" target="_blank" rel="noopener">Flyer bekijken →</a></div>
+            <div class="grp"><small>Groep 5, 6, 7 en 8A</small><b>Kerstkaarten te koop</b><p style="margin:6px 0 8px;font-size:.85rem;color:var(--ink-soft)">Zelfgemaakt door de kinderen, voor familie en vrienden.</p><a href="pdf/1b-kerstactie-groep-5-6-7-8a.pdf" target="_blank" rel="noopener">Flyer bekijken →</a></div>
+            <div class="grp"><small>Groep 8B</small><b>Koekjes en kerstkaarten</b><p style="margin:6px 0 8px;font-size:.85rem;color:var(--ink-soft)">Vers gebakken koekjes en zelfgemaakte kaarten.</p><a href="pdf/1c-kerstactie-groep-8b.pdf" target="_blank" rel="noopener">Flyer bekijken →</a></div>
+          </div>
+          <div class="panel" style="margin-top:16px"><h4>Zo help je mee</h4>
+            <ul><li><span class="k">1</span><span><b>Vraag ernaar</b>Je kind weet precies wat de groep gaat doen.</span></li>
+            <li><span class="k">2</span><span><b>Doe mee</b>Kom langs, koop iets of help een handje.</span></li>
+            <li><span class="k">3</span><span><b>Vertel het door</b>Opa, oma en de buren mogen ook meedoen.</span></li></ul></div>
+        </div>
+      </article>
+
+      <article class="chap" id="h2" data-start="2027-03-01" data-end="2027-03-31">
+        <div class="art"><span class="big">2</span><img src="img/mascot-fles.png" alt="De mascotte met een plastic fles, duim omhoog"></div>
+        <div class="body">
+          <span class="ctag">Hoofdstuk 2 · Maart<span class="status"></span></span>
+          <h3>De flessenjacht</h3>
+          <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>1 t/m 31 maart 2027</span>
+          <p class="lead">We gaan op flessenjacht! Elke lege fles en elk blikje met statiegeld levert geld op voor de Roparun. Begin gerust alvast met sparen.</p>
+          <div class="cols">
+            <div class="panel"><h4>Wat mag je inleveren?</h4>
+              <ul><li><span class="k">✓</span><span><b>Plastic flessen</b>Klein of groot, als er statiegeld op zit.</span></li>
+              <li><span class="k">✓</span><span><b>Blikjes</b>Met het statiegeldlogo erop.</span></li>
+              <li><span class="k x">✕</span><span><b>Geen glas</b>Glazen flessen kunnen we niet aannemen.</span></li></ul></div>
+            <div class="panel dark"><h4>Zo lever je in</h4>
+              <div class="kv"><div><small>Wanneer</small><b>Maandag 1 t/m 31 maart 2027</b></div><div><small>Waar</small><b>Op school, bij je leerkracht</b></div>
+              <div><small>Hoe</small><b>In een dichte vuilniszak</b></div><div><small>Wat levert het op</small><b>€ 0,15 of € 0,25 per stuk</b></div></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="chap" id="h3" data-start="2027-04-07" data-end="2027-04-07">
+        <div class="art"><span class="big">3</span><img src="img/mascot-boek.png" alt="De mascotte met een Roald Dahl-boek"></div>
+        <div class="body">
+          <span class="ctag">Hoofdstuk 3 · Woensdag 7 april<span class="status"></span></span>
+          <h3>Het echte verhaal</h3>
+          <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woensdag 7 april 2027 · ochtend</span>
+          <p class="lead">Team WeMove komt langs in elke groep, samen met de Roparun-mascotte. Ze vertellen hoe het is om 550 kilometer non-stop naar Rotterdam te gaan.</p>
+          <div class="cols">
+            <div class="panel"><h4>Dit hoor je</h4>
+              <ul><li><span class="k">?</span><span><b>Wat is de Roparun?</b>Een estafette van ruim 500 kilometer, dag en nacht door.</span></li>
+              <li><span class="k">?</span><span><b>Hoe hou je dat vol?</b>Over lopen, fietsen, slapen in een bus en samenwerken.</span></li>
+              <li><span class="k">?</span><span><b>Waar gaat het geld heen?</b>Naar mensen met kanker en hun naasten.</span></li></ul></div>
+            <div class="panel dark"><h4>Goed om te weten</h4>
+              <div class="kv"><div><small>Wanneer</small><b>Woensdag 7 april 2027</b></div><div><small>Tijd</small><b>In de ochtend gaan we elke groep langs</b></div>
+              <div><small>Waar</small><b>In de klas</b></div><div><small>Voor wie</small><b>De kinderen in elke groep</b></div></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="chap c4" id="h4" data-start="2027-04-23" data-end="2027-04-23">
+        <div class="art"><span class="big">4</span><img src="img/mascot-kroon.png" alt="De mascotte met een kroon en een sportschoen"></div>
+        <div class="body">
+          <span class="ctag">Hoofdstuk 4 · Vrijdag 23 april<span class="status"></span></span>
+          <h3>De Mini Roparun</h3>
+          <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Vrijdag 23 april 2027 · Koningsspelen</span>
+          <p class="lead">Het laatste hoofdstuk lopen we zelf! Elke groep start met een warming-up op het Koningsspelenlied en loopt daarna rondjes rond het schoolplein. Ouders zijn welkom om aan te moedigen: het wordt de hele ochtend één groot feest.</p>
+          <div class="panel"><h4>Wanneer loopt jouw groep?</h4>
+            <div class="sched" id="sched">
+              <div class="slot" data-t="09:00"><b>09:00</b><span>Groep 1 A + B</span></div><div class="slot" data-t="09:30"><b>09:30</b><span>Groep 2</span></div>
+              <div class="slot" data-t="10:00"><b>10:00</b><span>Groep 3</span></div><div class="slot" data-t="10:30"><b>10:30</b><span>Groep 4</span></div>
+              <div class="slot" data-t="11:00"><b>11:00</b><span>Groep 5</span></div><div class="slot" data-t="11:30"><b>11:30</b><span>Groep 6</span></div>
+              <div class="slot" data-t="12:00"><b>12:00</b><span>Groep 7</span></div><div class="slot" data-t="12:30"><b>12:30</b><span>Groep 8 A + B</span></div>
+            </div>
+            <p style="margin:12px 0 0;font-size:.85rem;color:var(--ink-soft)">Waar: rondjes rond het schoolplein. Onderdeel van de Koningsspelen: deze dag is er op school nog veel meer te doen!</p>
+          </div>
+          <div class="stamp-wrap">
+            <div class="stamp-head"><span class="hand">Probeer de stempelkaart!</span><small>Tik op een rondje om een stempel te zetten</small></div>
+            <div class="stamps" id="stamps"></div>
+            <div class="stamp-foot"><b id="stampTxt">0 rondjes gelopen</b><button type="button" id="stampReset">Opnieuw</button></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="waarom">
+  <div class="wrap">
+    <div class="sh"><span class="hand">Waarom doen we dit?</span><h2>Samen in beweging voor mensen met kanker</h2></div>
+    <div class="why">
+      <div class="why-card"><span class="who">Voor kinderen</span><h3>Een run vol glimlachen</h3>
+        <p>Sommige mensen zijn heel erg ziek. Ze hebben kanker. Met de Roparun halen we geld op om hun dagen zo fijn mogelijk te maken, en die van hun familie.</p>
+        <p>Team WeMove rent en fietst in mei helemaal naar Rotterdam. Dag en nacht! Wij helpen ze op weg met onze eigen Mini Roparun.</p>
+        <div class="quote">Elk rondje telt!</div></div>
+      <div class="why-card"><span class="who p">Voor ouders</span><h3>Samen met Roparun Team 177</h3>
+        <p>De Roparun is een estafetteloop van ruim 500 kilometer. Teams lopen en fietsen dag en nacht door en halen zo geld op voor mensen met kanker. Het motto: leven toevoegen aan de dagen, waar vaak geen dagen meer kunnen worden toegevoegd aan het leven.</p>
+        <p>OBS Roald Dahl werkt samen met Roparun Team 177 WeMove. In het team loopt ook een ouder van onze school mee. Alles wat wij ophalen, gaat via WeMove naar de Roparun.</p>
+        <div class="km"><div><b>15 mei</b><small>start van team WeMove</small></div><div><b>550 km</b><small>non-stop naar Rotterdam</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="help" id="helpen">
+  <div class="wrap">
+    <div class="sh"><span class="hand">Zo kun jij helpen</span><h2>Help ons op weg naar Rotterdam</h2><p>Groot of klein, elke bijdrage telt.</p></div>
+    <div class="ways">
+      <div class="way"><span class="n">1</span><h3>Doneer online</h3><p>Doneer direct op de Roparun-pagina van team WeMove. Veilig via roparun.nl.</p>
+        <div class="don"><div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#282E62" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM12,0h1v1h-1zM13,0h1v1h-1zM14,0h1v1h-1zM16,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM19,0h1v1h-1zM20,0h1v1h-1zM21,0h1v1h-1zM23,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM29,0h1v1h-1zM30,0h1v1h-1zM31,0h1v1h-1zM32,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM21,1h1v1h-1zM22,1h1v1h-1zM24,1h1v1h-1zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM8,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM15,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM12,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM11,7h1v1h-1zM15,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM0,8h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM22,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM10,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM32,9h1v1h-1zM0,10h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM28,10h1v1h-1zM30,10h1v1h-1zM0,11h1v1h-1zM2,11h1v1h-1zM3,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM25,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM31,12h1v1h-1zM32,12h1v1h-1zM0,13h1v1h-1zM1,13h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM0,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM17,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM0,15h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM16,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM0,16h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM32,16h1v1h-1zM1,17h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM7,17h1v1h-1zM8,17h1v1h-1zM9,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM19,17h1v1h-1zM21,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM32,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM10,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM25,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM0,19h1v1h-1zM3,19h1v1h-1zM7,19h1v1h-1zM8,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM1,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM24,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM0,21h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM0,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM25,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM0,23h1v1h-1zM3,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM30,23h1v1h-1zM0,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM9,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM31,24h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM0,26h1v1h-1zM1,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM20,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM0,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM13,28h1v1h-1zM15,28h1v1h-1zM18,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM31,28h1v1h-1zM0,29h1v1h-1zM2,29h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM0,30h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM11,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM0,31h1v1h-1zM6,31h1v1h-1zM9,31h1v1h-1zM12,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM16,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM28,31h1v1h-1zM30,31h1v1h-1zM0,32h1v1h-1zM1,32h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM17,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM25,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1z"/></svg></div><a class="btn btn-o" href="https://www.roparun.nl/teams/team-177-we-move/donate" target="_blank" rel="noopener">Doneer nu</a></div></div>
+      <div class="way"><span class="n">2</span><h3>Doe mee met de acties</h3><p>Koop kerstkaarten of koekjes op 16 december, en spaar in maart je lege flessen en blikjes voor de flessenjacht.</p><a class="btn btn-w" href="#hoofdstukken" style="margin-top:auto">Bekijk de acties</a></div>
+      <div class="way"><span class="n">3</span><h3>Kom aanmoedigen</h3><p>Op vrijdag 23 april ben je van harte welkom op het schoolplein. Hoe harder het juichen, hoe meer rondjes!</p><a class="btn btn-w" href="#h4" style="margin-top:auto">Starttijden bekijken</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="downloads">
+  <div class="wrap">
+    <div class="sh"><span class="hand">Alles op papier</span><h2>Flyers en brieven</h2><p>Alle informatie om te bekijken, te printen of door te sturen.</p></div>
+    <div class="dls" id="dls"></div>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <div class="more-card">
+      <div><img class="wm" src="img/wemove-white.png" alt="WeMove, Roparun team 177"><h2>Meer weten over team WeMove?</h2>
+        <p>Op onze website lees je alles over de route, onze aftermovie, alle andere acties en het laatste nieuws van het team.</p></div>
+      <div class="btns"><a class="btn btn-o" href="/">Naar wemove177.nl</a><a class="btn btn-w" href="https://www.instagram.com/wemove177/" target="_blank" rel="noopener">Volg @wemove177</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logos"><img class="rd" src="img/roalddahl.png" alt="OBS Roald Dahl"><div class="rp"><img src="img/roparun.png" alt="Roparun, de run op het leven"></div></div>
+    <p>Vragen? Mail <a href="mailto:acties@wemove177.nl">acties@wemove177.nl</a><br>Een samenwerking van OBS Roald Dahl en <a href="/">Roparun Team 177 WeMove</a></p>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-w" href="/">WeMove-site</a><a class="btn btn-o" href="https://www.roparun.nl/teams/team-177-we-move/donate" target="_blank" rel="noopener">Doneer</a></div>
+<canvas id="cf"></canvas>
+
+<script>
+(()=>{
+const today=new Date();today.setHours(0,0,0,0);
+const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* countdown */
+const run=new Date(2027,3,23);
+const days=Math.ceil((run-today)/864e5);
+document.getElementById('cdDays').textContent=days>0?days:(days===0?'Vandaag!':'Gelopen');
+
+/* chapter status + progress */
+const names=[['Kerstactie','december'],['Flessenjacht','maart'],['Het echte verhaal','7 april'],['Mini Roparun','23 april']];
+const chaps=[...document.querySelectorAll('.chap')];let current=-1;
+chaps.forEach((c,i)=>{const s=P(c.dataset.start),e=P(c.dataset.end);
+  const st=c.querySelector('.status');
+  if(today>e){st.textContent='Afgerond';st.classList.add('done');c.dataset.state='done'}
+  else if(today>=s){st.textContent='Nu bezig!';st.classList.add('now');c.dataset.state='now'}
+  else{st.textContent='Komt eraan';c.dataset.state='soon'}
+  if(current<0&&today<=e)current=i;});
+document.getElementById('progress').innerHTML=names.map((n,i)=>{const s=chaps[i].dataset.state;
+  return `<a class="pstep ${i===current?'now':''} ${s==='done'?'done':''}" href="#h${i+1}"><span class="n">${s==='done'?'✓':i+1}</span><span><b>${n[0]}</b><small>${i===current?'Volgende stap · ':''}${n[1]}</small></span></a>`}).join('');
+
+/* live slot on the day */
+if(today.getTime()===run.getTime()){const now=new Date(),m=now.getHours()*60+now.getMinutes();
+  document.querySelectorAll('.slot').forEach(s=>{const[h,mm]=s.dataset.t.split(':').map(Number),t=h*60+mm;if(m>=t&&m<t+30)s.classList.add('live')});}
+
+/* video */
+document.getElementById('playBtn').addEventListener('click',()=>{
+  if(!/^https?:$/.test(location.protocol)){window.open('https://youtu.be/cN3NLfq6CNk','_blank','noopener');return}
+  const f=document.createElement('iframe');f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src='https://www.youtube-nocookie.com/embed/cN3NLfq6CNk?autoplay=1&rel=0&playsinline=1&origin='+encodeURIComponent(location.origin);
+  f.title='Mini Roparun – Team WeMove: Rennen voor een glimlach';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  const p=document.getElementById('player');p.innerHTML='';p.appendChild(f);});
+
+/* downloads */
+const DOCS=[['poster-mini-roparun','Poster Mini Roparun','Overzicht'],['ouderbrief-mini-roparun','Brief aan ouders','2 pagina\'s'],
+ ['1-kerstactie','Hoofdstuk 1: De kerstactie','Flyer'],['2-flessenjacht','Hoofdstuk 2: De flessenjacht','Flyer'],
+ ['3-het-echte-verhaal','Hoofdstuk 3: Het echte verhaal','Flyer'],['4-mini-roparun','Hoofdstuk 4: De Mini Roparun','Flyer'],
+ ['1a-kerstactie-groep-1-tm-4','Kerstactie groep 1 t/m 4','Flyer'],['1b-kerstactie-groep-5-6-7-8a','Kerstactie groep 5 t/m 8A','Flyer'],
+ ['1c-kerstactie-groep-8b','Kerstactie groep 8B','Flyer'],['stempelkaart-mini-roparun','Stempelkaart','Om te printen']];
+document.getElementById('dls').innerHTML=DOCS.map(([f,t,s])=>`<a class="doc" href="pdf/${f}.pdf" target="_blank" rel="noopener"><span class="th"><img src="img/thumb-${f}.jpg" alt="" loading="lazy"></span><b>${t}</b><small>PDF · ${s}</small></a>`).join('');
+
+/* confetti */
+const cv=document.getElementById('cf'),cx=cv.getContext('2d');let parts=[],raf=null;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}size();addEventListener('resize',size);
+const COLS=['#EC7D1F','#282E62','#5AA7DE','#FFB067','#FFFFFF'];
+function burst(x,y,n=120){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[i%5],l:0,round:Math.random()<.4})}if(!raf)loop()}
+function loop(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.y<innerHeight+30&&p.l<220);
+  parts.forEach(p=>{p.vy+=.3;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;if(p.round){cx.beginPath();cx.arc(0,0,p.s/2,0,7);cx.fill()}else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});
+  raf=parts.length?requestAnimationFrame(loop):null}
+
+/* stempelkaart */
+const box=document.getElementById('stamps'),txt=document.getElementById('stampTxt');let on=new Set();
+try{(JSON.parse(localStorage.getItem('rd-stamps')||'[]')).forEach(n=>on.add(n))}catch(e){}
+function paint(){box.querySelectorAll('.st').forEach(b=>{const n=+b.dataset.n;b.classList.toggle('on',on.has(n));b.setAttribute('aria-pressed',on.has(n))});
+  const k=on.size;txt.textContent=k===20?'20 rondjes: kampioen! 🏆':`${k} ${k===1?'rondje':'rondjes'} gelopen`;
+  try{localStorage.setItem('rd-stamps',JSON.stringify([...on]))}catch(e){}}
+for(let i=1;i<=20;i++){const b=document.createElement('button');b.type='button';b.className='st';b.dataset.n=i;b.textContent=i;b.setAttribute('aria-label','Rondje '+i);
+  b.addEventListener('click',e=>{on.has(i)?on.delete(i):on.add(i);paint();if(on.size===20){const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top)}});box.appendChild(b)}
+document.getElementById('stampReset').addEventListener('click',()=>{on.clear();paint()});
+paint();
+})();
+</script>
+</body>
+</html>
