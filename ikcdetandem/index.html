@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kerstdiner IKC De Tandem</title>
+<meta name="description" content="Ouders, schuif aan! Tijdens het kerstdiner van de kids op IKC De Tandem staat Roparun-team WeMove klaar met tosti's, warme soep en drankjes. Woensdag 16 december, 17:30–19:30.">
+<meta property="og:title" content="Ouders, schuif aan! · Kerstdiner IKC De Tandem × WeMove">
+<meta property="og:description" content="Woensdag 16 december, 17:30–19:30 in de crea. Tosti's, warme soep en drankjes, de opbrengst gaat naar de Roparun.">
+<meta property="og:image" content="https://www.wemove177.nl/ikcdetandem/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Layout: winteravond zoals de flyer. Navy nacht met lichtjes en sneeuw, witte infokaarten met oranje icoonblok, een spel in het midden. */
+:root{
+  --night:#232A5C; --night-2:#2F3775; --night-deep:#191E45; --orange:#EC7D1F; --orange-hot:#FF8F2E;
+  --cream:#FFD27A; --snow:#EEF1FB; --white:#FFFFFF; --ink:#232A5C; --ink-soft:#5A5F86; --pine:#1F6E4A; --red:#D23A2E;
+  --tile:rgba(255,255,255,.1); --line:rgba(255,255,255,.18);
+  --f:'Poppins',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --gl:max(18px,env(safe-area-inset-left,0px)); --gr:max(18px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font-family:var(--f);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:700 1rem/1 var(--f);text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:1em 1.55em;transition:transform .2s,background .2s}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+.btn-o{background:var(--orange);color:#fff;box-shadow:0 10px 26px -10px rgba(236,125,31,.85)}
+.btn-o:hover{background:var(--orange-hot);transform:translateY(-2px)}
+.btn-w{background:#fff;color:var(--night)}
+.btn-w:hover{transform:translateY(-2px)}
+.btn-g{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.btn-g:hover{box-shadow:inset 0 0 0 2px #fff}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:8px}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+header,main,footer{position:relative;z-index:2}
+
+/* top */
+.top{position:sticky;top:0;z-index:40;background:rgba(25,30,69,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .wm{height:34px;width:auto}
+.brand .bij{font-weight:800;color:var(--orange);font-size:1.15rem}
+.brand .sch{height:46px;width:auto;background:#fff;border-radius:10px;padding:3px 6px}
+.top-actions{display:flex;gap:10px}
+.top .btn{padding:.7em 1.1em;font-size:.9rem}
+@media (max-width:700px){.brand .wm,.brand .bij,.top .back-txt{display:none}}
+
+/* lights */
+.lights{position:relative;height:56px;overflow:hidden}
+.lights svg{width:100%;height:56px;display:block}
+.bulb{animation:tw 1.6s ease-in-out infinite}
+.bulb:nth-child(3n){animation-delay:.5s}.bulb:nth-child(3n+1){animation-delay:1s}
+@keyframes tw{50%{opacity:.35}}
+
+/* hero */
+.hero{text-align:center;padding-top:6px}
+.chip{display:inline-block;background:var(--orange);color:#fff;font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(.78rem,2.2vw,1.05rem);border-radius:999px;padding:.7em 1.8em;box-shadow:0 12px 30px -14px rgba(236,125,31,.9)}
+.hero h1{margin-top:22px;font-weight:900;font-size:clamp(3.2rem,11vw,7rem);line-height:.92;letter-spacing:-.02em}
+.hero h1 span{display:block;color:var(--orange)}
+.hero p.sub{font-size:clamp(1.05rem,2.6vw,1.45rem);font-weight:500;margin:22px auto 0;max-width:30ch;line-height:1.4}
+.hero p.sub b{color:var(--orange);font-weight:700}
+.scene{position:relative;margin-top:26px}
+.scene img{width:100%;max-width:1200px;margin:0 auto}
+.scene::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;background:linear-gradient(transparent,var(--night))}
+.count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:-8px;position:relative;z-index:2}
+.cd{background:#fff;color:var(--night);border-radius:20px;padding:12px 18px;min-width:92px;text-align:center;box-shadow:0 16px 30px -18px rgba(0,0,0,.7)}
+.cd b{display:block;font-size:1.9rem;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.cd small{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.count-label{width:100%;text-align:center;color:var(--cream);font-weight:600;font-size:.95rem;margin:0 0 4px}
+
+/* info */
+section{padding-block:60px}
+.info{display:grid;gap:16px;max-width:860px;margin:0 auto}
+.icard{display:grid;grid-template-columns:120px 1fr;background:#fff;color:var(--ink);border-radius:30px;overflow:hidden;box-shadow:0 20px 40px -26px rgba(0,0,0,.8)}
+.icard .ic{background:var(--orange);display:flex;align-items:center;justify-content:center}
+.icard .ic svg{width:52px;height:52px;color:#fff}
+.icard .tx{padding:20px 26px}
+.icard h2{font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800}
+.icard p{margin:4px 0 0;font-size:clamp(1rem,2.4vw,1.25rem);font-weight:500}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mi{background:var(--tile);border:2px solid var(--line);border-radius:24px;padding:20px 10px;text-align:center}
+.mi svg{width:46px;height:46px;color:var(--orange);margin:0 auto 6px;display:block}
+.mi b{font-size:clamp(1.05rem,2.6vw,1.4rem);font-weight:800}
+.ribbon{background:var(--orange);color:var(--night);border-radius:26px;padding:20px 24px;text-align:center;transform:rotate(-1.5deg);box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
+.ribbon b{display:block;font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:800;line-height:1.15}
+.ribbon span{font-weight:600;font-size:clamp(1rem,2.4vw,1.2rem)}
+@media (max-width:560px){.icard{grid-template-columns:86px 1fr}.icard .ic svg{width:40px;height:40px}.icard .tx{padding:16px 18px}.menu{gap:10px}.mi{padding:16px 6px}.mi svg{width:36px;height:36px}}
+
+/* heads */
+.sh{text-align:center;max-width:640px;margin:0 auto 30px}
+.sh .eb{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+.sh h2{font-size:clamp(2rem,5vw,3rem);font-weight:900;margin-top:6px}
+.sh h2 em{font-style:normal;color:var(--orange)}
+.sh p{color:#D9DCF2;margin:10px 0 0}
+
+/* game */
+.game-sec{background:linear-gradient(var(--night),var(--night-2) 40%,var(--night))}
+.game{position:relative;max-width:560px;margin:0 auto;aspect-ratio:3/4;border-radius:30px;overflow:hidden;background:linear-gradient(#1A2050,#3A4290);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.9);touch-action:none;user-select:none;-webkit-user-select:none}
+.game canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;z-index:3;pointer-events:none}
+.hud .pill{background:rgba(255,255,255,.15);border-radius:999px;padding:.3em .9em;backdrop-filter:blur(4px)}
+.hud .lives span{color:var(--red);letter-spacing:2px}
+.overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(25,30,69,.82);backdrop-filter:blur(3px)}
+.overlay[hidden]{display:none}
+.overlay img{width:150px;margin-bottom:6px}
+.overlay h3{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:900}
+.overlay h3 span{color:var(--orange)}
+.overlay p{margin:8px 0 16px;color:#D9DCF2;max-width:34ch;font-size:.95rem}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px;font-size:.82rem;font-weight:600}
+.legend span{background:rgba(255,255,255,.12);border-radius:999px;padding:.3em .8em}
+.best{font-size:.9rem;color:var(--cream);font-weight:700;margin-top:12px}
+.ctrl{display:flex;justify-content:center;gap:14px;margin-top:16px}
+.ctrl button{width:76px;height:56px;border-radius:18px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;font-weight:800;cursor:pointer;touch-action:manipulation}
+.ctrl button:active{background:var(--orange)}
+.hint{text-align:center;color:#C3C7E6;font-size:.85rem;margin-top:10px}
+
+/* video */
+.vid-grid{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center}
+.vid-grid h2{font-size:clamp(2rem,4.6vw,2.8rem);font-weight:900}
+.vid-grid h2 em{font-style:normal;color:var(--orange)}
+.vid-grid p{color:#D9DCF2}
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px}
+.facts div{background:var(--tile);border:2px solid var(--line);border-radius:18px;padding:10px 16px}
+.facts b{display:block;font-size:1.3rem;font-weight:900}
+.facts small{color:#C3C7E6;font-size:.8rem}
+.player{position:relative;width:min(360px,calc(100vw - 40px));aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#000;box-shadow:0 0 0 8px rgba(255,255,255,.1),0 40px 90px -20px rgba(0,0,0,.85),0 0 120px -30px rgba(236,125,31,.55);justify-self:center;transform:rotate(1.5deg)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;width:100%;height:100%;background:radial-gradient(circle at 50% 35%,#4A53A8,#1A2050)}
+.poster img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:88%}
+.poster .t{position:absolute;left:0;right:0;top:34px;text-align:center;font-weight:900;font-size:1.7rem;line-height:1.05;color:#fff}
+.poster .t span{color:var(--orange)}
+.play{position:absolute;left:50%;top:44%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite;z-index:2}
+.play svg{width:34px;height:34px;margin-left:6px;color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(236,125,31,.6)}70%{box-shadow:0 0 0 24px rgba(236,125,31,0)}100%{box-shadow:0 0 0 0 rgba(236,125,31,0)}}
+.yt{display:block;text-align:center;margin-top:12px;font-size:.85rem;color:#C3C7E6}
+@media (max-width:820px){.vid-grid{grid-template-columns:1fr;text-align:center}.facts{justify-content:center}.player{transform:none}}
+
+/* donate */
+.don{background:#fff;color:var(--ink);border-radius:32px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;max-width:860px;margin:0 auto}
+.don .qr{width:150px;height:150px;background:#fff;border-radius:16px;padding:8px;box-shadow:inset 0 0 0 2px #E6E9F5}
+.don .qr svg{width:100%;height:100%}
+.don h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:900;color:var(--night)}
+.don p{margin:8px 0 16px;color:var(--ink-soft)}
+@media (max-width:620px){.don{grid-template-columns:1fr;text-align:center}.don .qr{margin:0 auto}}
+
+/* more */
+.more{background:var(--night-deep);border-top:1px solid var(--line)}
+.more .wrap{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}
+.more img.wm{height:50px;width:auto;margin-bottom:12px}
+.more h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800}
+.more p{color:#C3C7E6;margin:8px 0 0;max-width:50ch}
+.more .btns{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.more .wrap{grid-template-columns:1fr}}
+footer{background:var(--night-deep);padding-block:26px 40px;color:#A9AED6;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .rp{background:#fff;border-radius:14px;padding:10px 16px}
+footer .rp img{height:36px;width:auto}
+footer a{color:#fff;font-weight:600}
+
+.mbar{display:none}
+@media (max-width:700px){.mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:rgba(25,30,69,.95);backdrop-filter:blur(8px)}.mbar .btn{flex:1;padding:.9em .6em;font-size:.92rem}footer{padding-bottom:110px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Naar boven">
+      <img class="wm" src="img/wemove-white.png" alt="WeMove, Roparun team 177"><span class="bij">bij</span>
+      <img class="sch" src="img/tandem-logo.png" alt="IKC De Tandem">
+    </a>
+    <div class="top-actions">
+      <a class="btn btn-g" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="back-txt">WeMove-website</span></a>
+      <a class="btn btn-o" href="https://www.roparun.nl/teams/team-177-we-move/donate" target="_blank" rel="noopener">Doneer</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="lights" aria-hidden="true"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path d="M0 14 Q150 40 300 18 T600 18 T900 18 T1200 14" fill="none" stroke="#151A40" stroke-width="3"/>
+  <g id="bulbs"></g></svg></div>
+
+<section class="hero" style="padding-block:4px 0">
+  <div class="wrap">
+    <span class="chip">Kerstdiner IKC De Tandem</span>
+    <h1>Ouders,<span>schuif aan!</span></h1>
+    <p class="sub">Tijdens het kerstdiner van de kids staat <b>Roparun-team WeMove</b> voor je klaar in de crea.</p>
+  </div>
+  <div class="scene"><img src="img/scene.jpg" alt="Winteravond bij de school: de blauwe WeMove-mascotte met kerstjas en cadeautje op een oranje tandem, naast een kerstboom en de maan"></div>
+  <div class="count" id="count" aria-live="polite">
+    <p class="count-label" id="countLabel">Nog even wachten tot we aan tafel gaan</p>
+    <div class="cd"><b id="cD">–</b><small>dagen</small></div><div class="cd"><b id="cH">–</b><small>uur</small></div><div class="cd"><b id="cM">–</b><small>min</small></div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="info">
+      <div class="icard"><div class="ic"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="32" rx="6" fill="#fff"/><path d="M6 18h36" stroke="#EC7D1F" stroke-width="3"/><rect x="14" y="5" width="5" height="10" rx="2.5" fill="#fff" stroke="#EC7D1F" stroke-width="2"/><rect x="29" y="5" width="5" height="10" rx="2.5" fill="#fff" stroke="#EC7D1F" stroke-width="2"/><text x="24" y="36" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="900" font-size="14" fill="#EC7D1F">16</text></svg></div>
+        <div class="tx"><h2>Woensdag 16 december</h2><p>17:30 – 19:30 uur</p></div></div>
+      <div class="icard"><div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 22s7.5-6.6 7.5-12.2A7.5 7.5 0 0 0 4.5 9.8C4.5 15.4 12 22 12 22z"/><circle cx="12" cy="9.8" r="2.8" fill="#EC7D1F"/></svg></div>
+        <div class="tx"><h2>In de crea van de school</h2><p>IKC De Tandem, Oud-Beijerland</p></div></div>
+      <div class="menu">
+        <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 19L12 4l9 15z"/><path d="M7.5 19L12 11l4.5 8" opacity=".6"/></svg><b>Tosti's</b></div>
+        <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18a9 6 0 0 1-18 0z"/><path d="M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4"/></svg><b>Warme soep</b></div>
+        <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h12v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2M8 2v3M12 2v3"/></svg><b>Drankjes</b></div>
+      </div>
+      <div class="ribbon"><b>De opbrengst gaat naar de Roparun</b><span>Betalen kan contant of met QR-code</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="game-sec" id="spel">
+  <div class="wrap">
+    <div class="sh"><span class="eb">Kerstspel</span><h2>De <em>Tandem-traktatie</em></h2>
+      <p>De mascotte fietst op de tandem naar de school. Vang zoveel mogelijk lekkers voor het kerstdiner, maar pas op voor de sneeuwballen!</p></div>
+    <div class="game" id="game">
+      <canvas id="gc"></canvas>
+      <div class="hud"><span class="pill" id="score">0 punten</span><span class="pill lives" id="lives"><span>♥♥♥</span></span></div>
+      <div class="overlay" id="ov">
+        <img src="img/mascot-kerst.png" alt="">
+        <h3 id="ovTitle">Vang het <span>kerstdiner!</span></h3>
+        <p id="ovText">Schuif de tandem naar links en rechts. Elk gemist hapje of elke sneeuwbal kost een hartje.</p>
+        <div class="legend"><span>Tosti +1</span><span>Soep +2</span><span>Drankje +1</span><span>Cadeautje +5</span><span>Sneeuwbal −♥</span></div>
+        <button class="btn btn-o" id="start" type="button">Start het spel</button>
+        <div class="best" id="best"></div>
+      </div>
+    </div>
+    <div class="ctrl" aria-hidden="true"><button type="button" id="bl">◀</button><button type="button" id="br">▶</button></div>
+    <p class="hint">Op de computer: pijltjestoetsen of muis. Op je telefoon: veeg of gebruik de knoppen.</p>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap vid-grid">
+    <div>
+      <span class="sh" style="text-align:left;margin:0"><span class="eb">Wie zijn wij?</span></span>
+      <h2>Dit is Roparun-team <em>WeMove</em></h2>
+      <p>Met Pinksteren 2027 lopen en fietsen we 550 kilometer non-stop van Vliegveld Twenthe naar de Coolsingel in Rotterdam. Dat doen we voor mensen met kanker. Bekijk onze aftermovie en zie waar we het allemaal voor doen.</p>
+      <div class="facts"><div><b>550 km</b><small>non-stop</small></div><div><b>Team 177</b><small>WeMove</small></div><div><b>15 mei 2027</b><small>de start</small></div></div>
+      <a class="btn btn-o" href="https://www.roparun.nl/teams/team-177-we-move/donate" target="_blank" rel="noopener">Doneer aan WeMove</a>
+    </div>
+    <div>
+      <div class="player" id="player">
+        <button class="poster" id="playBtn" type="button" aria-label="Speel de aftermovie van WeMove af">
+          <span class="t">Aftermovie<br><span>WeMove</span></span>
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+          <img src="img/mascot-kerst.png" alt="" loading="lazy">
+        </button>
+      </div>
+      <span class="yt">Speelt hij niet af? <a href="https://youtu.be/03xfnDy-KoY" target="_blank" rel="noopener">Bekijk op YouTube</a></span>
+    </div>
+  </div>
+</section>
+
+<section id="doneer" style="padding-top:10px">
+  <div class="wrap">
+    <div class="don">
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-hidden="true"><path fill="#282E62" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM9,0h1v1h-1zM10,0h1v1h-1zM12,0h1v1h-1zM13,0h1v1h-1zM14,0h1v1h-1zM16,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM19,0h1v1h-1zM20,0h1v1h-1zM21,0h1v1h-1zM23,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM29,0h1v1h-1zM30,0h1v1h-1zM31,0h1v1h-1zM32,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM11,1h1v1h-1zM12,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM16,1h1v1h-1zM17,1h1v1h-1zM21,1h1v1h-1zM22,1h1v1h-1zM24,1h1v1h-1zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM8,2h1v1h-1zM9,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM13,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM15,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM12,5h1v1h-1zM14,5h1v1h-1zM15,5h1v1h-1zM16,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM11,7h1v1h-1zM15,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM0,8h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM12,8h1v1h-1zM13,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM18,8h1v1h-1zM22,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM10,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM32,9h1v1h-1zM0,10h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM28,10h1v1h-1zM30,10h1v1h-1zM0,11h1v1h-1zM2,11h1v1h-1zM3,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM9,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM31,11h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM15,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM25,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM31,12h1v1h-1zM32,12h1v1h-1zM0,13h1v1h-1zM1,13h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM0,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM17,14h1v1h-1zM21,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM31,14h1v1h-1zM0,15h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM13,15h1v1h-1zM16,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM0,16h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM25,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM29,16h1v1h-1zM32,16h1v1h-1zM1,17h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM7,17h1v1h-1zM8,17h1v1h-1zM9,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM19,17h1v1h-1zM21,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM32,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM10,18h1v1h-1zM12,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM25,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM0,19h1v1h-1zM3,19h1v1h-1zM7,19h1v1h-1zM8,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM21,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM1,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM24,20h1v1h-1zM27,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM0,21h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM26,21h1v1h-1zM27,21h1v1h-1zM30,21h1v1h-1zM32,21h1v1h-1zM0,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM25,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM31,22h1v1h-1zM0,23h1v1h-1zM3,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM30,23h1v1h-1zM0,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM9,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM31,24h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM32,25h1v1h-1zM0,26h1v1h-1zM1,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM18,26h1v1h-1zM20,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM10,27h1v1h-1zM11,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM22,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM31,27h1v1h-1zM0,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM13,28h1v1h-1zM15,28h1v1h-1zM18,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM31,28h1v1h-1zM0,29h1v1h-1zM2,29h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM8,29h1v1h-1zM9,29h1v1h-1zM15,29h1v1h-1zM16,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM23,29h1v1h-1zM25,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM31,29h1v1h-1zM32,29h1v1h-1zM0,30h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM11,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM23,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM0,31h1v1h-1zM6,31h1v1h-1zM9,31h1v1h-1zM12,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM16,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM28,31h1v1h-1zM30,31h1v1h-1zM0,32h1v1h-1zM1,32h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM17,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM22,32h1v1h-1zM23,32h1v1h-1zM24,32h1v1h-1zM25,32h1v1h-1zM27,32h1v1h-1zM29,32h1v1h-1zM31,32h1v1h-1z"/></svg></div>
+      <div><h2>Niet aan tafel, wel meedoen?</h2><p>Je kunt WeMove ook online steunen. Scan de QR-code of klik op de knop: je doneert veilig via de Roparun-pagina van ons team.</p>
+        <a class="btn btn-o" href="https://www.roparun.nl/teams/team-177-we-move/donate" target="_blank" rel="noopener">Doneer online</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="more">
+  <div class="wrap">
+    <div><img class="wm" src="img/wemove-white.png" alt="WeMove, Roparun team 177"><h2>Meer weten over team WeMove?</h2><p>Op onze website lees je alles over de route, onze acties en het laatste nieuws van het team.</p></div>
+    <div class="btns"><a class="btn btn-o" href="/">Naar wemove177.nl</a><a class="btn btn-g" href="https://www.instagram.com/wemove177/" target="_blank" rel="noopener">Volg @wemove177</a></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><div class="rp"><img src="img/roparun.png" alt="Roparun, de run op het leven"></div>
+    <p>Kerstdiner van IKC De Tandem met <a href="/">Roparun Team 177 WeMove</a><br>Vragen? Mail <a href="mailto:acties@wemove177.nl">acties@wemove177.nl</a></p></div>
+</footer>
+<div class="mbar"><a class="btn btn-w" href="/">WeMove-site</a><a class="btn btn-o" href="#spel">Speel het spel</a></div>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* lichtjes */
+const COLB=['#EC7D1F','#FFFFFF','#FFD27A'];let g='';
+for(let i=0;i<24;i++){const x=25+i*50,y=14+Math.sin(i*0.52)*12+12;g+=`<circle class="bulb" cx="${x}" cy="${y}" r="9" fill="${COLB[i%3]}"/>`}
+document.getElementById('bulbs').innerHTML=g;
+
+/* aftelling naar wo 16 dec 2026 17:30 */
+const T0=new Date(2026,11,16,17,30), T1=new Date(2026,11,16,19,30);
+function tick(){const now=new Date(),lab=document.getElementById('countLabel');
+  if(now>=T1){lab.textContent='Bedankt dat jullie aanschoven!';['cD','cH','cM'].forEach(id=>document.getElementById(id).textContent='0');return}
+  if(now>=T0){lab.textContent='Nu bezig! Schuif snel aan in de crea';['cD','cH','cM'].forEach(id=>document.getElementById(id).textContent='0');return}
+  let s=Math.floor((T0-now)/1000);const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;
+  document.getElementById('cD').textContent=d;document.getElementById('cH').textContent=h;document.getElementById('cM').textContent=Math.floor(s/60);}
+tick();setInterval(tick,30000);
+
+/* sneeuw */
+const sc=document.getElementById('snow'),sx=sc.getContext('2d');let flakes=[];
+function sz(){sc.width=innerWidth;sc.height=innerHeight;flakes=Array.from({length:Math.round(innerWidth/14)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,v:.3+Math.random()*.9,w:Math.random()*6}))}
+sz();addEventListener('resize',sz);
+function snow(){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='rgba(255,255,255,.75)';
+  flakes.forEach(f=>{f.y+=f.v;f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>sc.height+5){f.y=-5;f.x=Math.random()*sc.width}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()});
+  requestAnimationFrame(snow)}
+if(!reduce)snow();
+
+/* video 9:16 */
+document.getElementById('playBtn').addEventListener('click',()=>{
+  if(!/^https?:$/.test(location.protocol)){window.open('https://youtu.be/03xfnDy-KoY','_blank','noopener');return}
+  const f=document.createElement('iframe');f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src='https://www.youtube-nocookie.com/embed/03xfnDy-KoY?autoplay=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin);
+  f.title='Aftermovie Roparun team WeMove';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  const p=document.getElementById('player');p.innerHTML='';p.appendChild(f);});
+
+/* ---------- spel: De Tandem-traktatie ---------- */
+const box=document.getElementById('game'),cv=document.getElementById('gc'),cx=cv.getContext('2d');
+const ov=document.getElementById('ov'),scoreEl=document.getElementById('score'),livesEl=document.getElementById('lives');
+const mascot=new Image();mascot.src='img/mascot-kerst.png';
+let W,H,DPR,state='menu',score=0,lives=3,items=[],px=.5,target=.5,t0=0,last=0,spawnT=0,speed=1,keys={},popups=[];
+let best=0;try{best=+localStorage.getItem('tandem-best')||0}catch(e){}
+const showBest=()=>document.getElementById('best').textContent=best?`Jouw record: ${best} punten`:'';showBest();
+function rs(){const r=box.getBoundingClientRect();DPR=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);draw()}
+addEventListener('resize',rs);
+const TYPES=[{k:'tosti',p:1,w:30},{k:'soep',p:2,w:18},{k:'drank',p:1,w:24},{k:'kado',p:5,w:8},{k:'bal',p:0,w:20}];
+function pick(){let s=TYPES.reduce((a,b)=>a+b.w,0),r=Math.random()*s;for(const t of TYPES){if((r-=t.w)<0)return t}return TYPES[0]}
+function spawn(){const t=pick();items.push({t,x:30+Math.random()*(W-60),y:-30,v:(110+Math.random()*60)*speed,r:Math.random()*6,vr:(Math.random()-.5)*2})}
+function reset(){score=0;lives=3;items=[];speed=1;spawnT=0;px=target=.5;popups=[];upd()}
+function upd(){scoreEl.textContent=score+(score===1?' punt':' punten');livesEl.innerHTML='<span>'+'♥'.repeat(lives)+'</span>'+'<span style="opacity:.3">'+'♥'.repeat(3-lives)+'</span>'}
+function start(){reset();state='play';ov.hidden=true;last=performance.now();requestAnimationFrame(loop)}
+function over(){state='over';if(score>best){best=score;try{localStorage.setItem('tandem-best',best)}catch(e){}}
+  document.getElementById('ovTitle').innerHTML=score>=50?'Wat een <span>kerstkok!</span>':score>=20?'Lekker <span>gefietst!</span>':'Oeps, <span>sneeuwbal!</span>';
+  document.getElementById('ovText').textContent=`Je hebt ${score} punten bij elkaar gefietst voor het kerstdiner. Durf jij het nog een keer?`;
+  document.getElementById('start').textContent='Nog een keer';showBest();ov.hidden=false}
+document.getElementById('start').addEventListener('click',start);
+
+// besturing
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)&&state==='play'){keys[e.key]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{keys[e.key]=false});
+const toX=e=>{const r=box.getBoundingClientRect();return cl(((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width,.08,.92)};
+box.addEventListener('pointermove',e=>{if(state==='play'&&e.pointerType==='mouse')target=toX(e)});
+box.addEventListener('touchmove',e=>{if(state==='play'){target=toX(e);e.preventDefault()}},{passive:false});
+box.addEventListener('touchstart',e=>{if(state==='play'){target=toX(e)}},{passive:true});
+let hold=0;const bl=document.getElementById('bl'),br=document.getElementById('br');
+[[bl,-1],[br,1]].forEach(([b,d])=>{b.addEventListener('pointerdown',()=>hold=d);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>hold=0))});
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function loop(now){if(state!=='play')return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(keys.ArrowLeft)target-=dt*1.2; if(keys.ArrowRight)target+=dt*1.2; if(hold)target+=hold*dt*1.2;
+  target=cl(target,.08,.92); px+=(target-px)*Math.min(1,dt*12);
+  speed=1+score/60; spawnT-=dt; if(spawnT<=0){spawn();spawnT=Math.max(.35,1.05-score/120)}
+  const bx=px*W, by=H-70, catchW=Math.min(120,W*.24);
+  items.forEach(it=>{it.y+=it.v*dt;it.r+=it.vr*dt;
+    if(!it.done&&it.y>by-34&&it.y<by+6&&Math.abs(it.x-bx)<catchW/2+14){it.done=true;
+      if(it.t.k==='bal'){lives--;popups.push({x:it.x,y:by-40,s:'Brrr!',c:'#9FC4FF',a:1})}
+      else{score+=it.t.p;popups.push({x:it.x,y:by-40,s:'+'+it.t.p,c:'#FFD27A',a:1})}upd()}
+    if(!it.done&&it.y>H+20){it.done=true;if(it.t.k!=='bal'){lives--;popups.push({x:it.x,y:H-30,s:'Gemist!',c:'#FF8A80',a:1});upd()}}});
+  items=items.filter(i=>!i.done);popups.forEach(p=>{p.y-=40*dt;p.a-=dt*1.2});popups=popups.filter(p=>p.a>0);
+  draw(); if(lives<=0){over();return} requestAnimationFrame(loop)}
+
+// tekenen
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,w,h,r):cx.rect(x,y,w,h)}
+function drawItem(it){cx.save();cx.translate(it.x,it.y);cx.rotate(it.t.k==='soep'?0:Math.sin(it.r)*.4);
+  const k=it.t.k;
+  if(k==='tosti'){cx.fillStyle='#E8A54B';cx.beginPath();cx.moveTo(-18,12);cx.lineTo(18,12);cx.lineTo(0,-16);cx.closePath();cx.fill();cx.fillStyle='#FFD27A';cx.fillRect(-12,4,24,4);cx.strokeStyle='#B5722A';cx.lineWidth=2;cx.stroke()}
+  if(k==='soep'){cx.fillStyle='#EC7D1F';cx.beginPath();cx.arc(0,0,18,0,Math.PI);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.fillRect(-20,-2,40,4);
+    cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=2;for(const dx of[-6,4]){cx.beginPath();cx.moveTo(dx,-6);cx.bezierCurveTo(dx-5,-12,dx+5,-16,dx,-22);cx.stroke()}}
+  if(k==='drank'){cx.fillStyle='#fff';rr(-12,-14,24,28,5);cx.fill();cx.fillStyle='#8B5A2B';rr(-10,-10,20,8,3);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.arc(13,0,6,-1.2,1.2);cx.stroke()}
+  if(k==='kado'){cx.fillStyle='#D23A2E';rr(-16,-12,32,28,4);cx.fill();cx.fillStyle='#FFD27A';cx.fillRect(-3,-12,6,28);cx.fillRect(-16,-2,32,6);
+    cx.beginPath();cx.ellipse(-6,-15,7,4,-.5,0,7);cx.ellipse(6,-15,7,4,.5,0,7);cx.fill()}
+  if(k==='bal'){const gr=cx.createRadialGradient(-5,-5,2,0,0,16);gr.addColorStop(0,'#fff');gr.addColorStop(1,'#B9C8EE');cx.fillStyle=gr;cx.beginPath();cx.arc(0,0,15,0,7);cx.fill()}
+  cx.restore()}
+function drawBike(x,y){const s=Math.min(1,W/420);cx.save();cx.translate(x,y);cx.scale(s,s);
+  cx.strokeStyle='#EC7D1F';cx.lineWidth=6;cx.lineCap='round';cx.lineJoin='round';
+  // wielen
+  for(const wx of[-62,62]){cx.save();cx.strokeStyle='#fff';cx.lineWidth=5;cx.beginPath();cx.arc(wx,18,26,0,7);cx.stroke();
+    cx.strokeStyle='rgba(160,170,230,.9)';cx.lineWidth=1.5;for(let a=0;a<6;a++){const an=a*Math.PI/3+performance.now()/300;cx.beginPath();cx.moveTo(wx,18);cx.lineTo(wx+Math.cos(an)*24,18+Math.sin(an)*24);cx.stroke()}cx.restore()}
+  cx.beginPath();cx.moveTo(-62,18);cx.lineTo(-30,-14);cx.lineTo(30,-14);cx.lineTo(62,18);cx.moveTo(-30,-14);cx.lineTo(-18,18);cx.lineTo(18,18);cx.lineTo(30,-14);cx.moveTo(-18,18);cx.lineTo(-30,-14);cx.stroke();
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(-18,18,5,0,7);cx.arc(18,18,5,0,7);cx.fill();
+  cx.strokeStyle='#fff';cx.lineWidth=5;cx.beginPath();cx.moveTo(-34,-20);cx.lineTo(-24,-20);cx.moveTo(24,-20);cx.lineTo(34,-20);cx.moveTo(52,-24);cx.lineTo(60,-18);cx.stroke();
+  if(mascot.complete&&mascot.naturalWidth){const mw=118,mh=mw*mascot.naturalHeight/mascot.naturalWidth;cx.drawImage(mascot,-mw/2+4,-14-mh+6,mw,mh)}
+  cx.restore()}
+function draw(){if(!W)return;cx.clearRect(0,0,W,H);
+  // lucht + maan + heuvel
+  cx.fillStyle='rgba(255,226,150,.9)';cx.beginPath();cx.arc(W*.82,H*.16,Math.min(W,H)*.07,0,7);cx.fill();
+  cx.fillStyle='rgba(255,226,150,.12)';cx.beginPath();cx.arc(W*.82,H*.16,Math.min(W,H)*.11,0,7);cx.fill();
+  cx.fillStyle='#151A40';cx.beginPath();cx.moveTo(W*.04,H*.7);cx.lineTo(W*.22,H*.6);cx.lineTo(W*.4,H*.7);cx.lineTo(W*.4,H*.86);cx.lineTo(W*.04,H*.86);cx.fill();
+  cx.fillStyle='#FFD27A';[[.1,.74],[.19,.74],[.28,.74]].forEach(([a,b])=>{rr(W*a,H*b,W*.06,H*.05,4);cx.fill()});
+  cx.fillStyle='#1F6E4A';cx.beginPath();cx.moveTo(W*.88,H*.6);cx.lineTo(W*.97,H*.86);cx.lineTo(W*.79,H*.86);cx.fill();
+  cx.fillStyle='#FFD27A';cx.beginPath();cx.arc(W*.88,H*.6,5,0,7);cx.fill();
+  cx.fillStyle='#EEF1FB';cx.beginPath();cx.moveTo(0,H*.88);cx.quadraticCurveTo(W*.5,H*.82,W,H*.88);cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();
+  items.forEach(drawItem);
+  drawBike(px*W,H-70);
+  popups.forEach(p=>{cx.globalAlpha=Math.max(0,p.a);cx.fillStyle=p.c;cx.font='800 22px Poppins, sans-serif';cx.textAlign='center';cx.fillText(p.s,p.x,p.y);cx.globalAlpha=1})}
+mascot.onload=draw;rs();
+})();
+</script>
+</body>
+</html>

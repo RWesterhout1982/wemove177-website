@@ -598,6 +598,9 @@ const ACTIES=[PUBQUIZ,
  {id:'roalddahl',start:'2026-12-01',end:'2027-04-23',type:'OBS Roald Dahl × WeMove',title:'Heel OBS Roald Dahl loopt de Mini Roparun!',
   time:'December t/m 23 april 2027',place:"OBS Roald Dahl",price:'',
   text:'Een schooljaar lang, in vier hoofdstukken: de kerstactie, de flessenjacht, het echte verhaal en op 23 april de Mini Roparun tijdens de Koningsspelen. Lees alles op de speciale pagina.',mode:'link',href:'/roalddahl/'},
+ {id:'kerstdiner-tandem',start:'2026-12-01',end:'2026-12-16',type:'IKC De Tandem × WeMove',title:'Kerstdiner IKC De Tandem: ouders, schuif aan!',
+  time:'Woensdag 16 december · 17:30 – 19:30',place:'IKC De Tandem, Oud-Beijerland (crea)',price:'Contant of QR-code',
+  text:'Tijdens het kerstdiner van de kids staan wij klaar in de crea met tosti\'s, warme soep en drankjes. De opbrengst gaat naar de Roparun. Op de speciale pagina vind je alle info én een kerstspel.',mode:'link',href:'/ikcdetandem/',img:'/ikcdetandem/img/mascot-kerst.png',btn:'Naar de kerstdiner-pagina →'},
  {id:'seuter',start:'2026-11-13',end:'2026-11-13',type:'Actie',title:'Seuter Bingo',
   time:'Inloop 18:45 · aanvang 19:30',place:"'s-Gravendeelse IJsclub",price:'Gratis entree',
   text:'De IJsclub organiseert een Seuter Bingo en de helft van de opbrengst gaat naar WeMove. Maximaal 60 plaatsen, leuke prijzen en 2× loterij.',
@@ -681,7 +684,7 @@ up.forEach(a=>{
       </div>`;
   } else if(a.mode==='link'){
     el.className='card big rdlink';
-    el.innerHTML=`<img class="rdmascot" src="/roalddahl/img/mascot-kroon.png" alt=""><div class="body"><span class="tag">${esc(a.type)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${meta}<div class="act"><a class="btn btn-o" href="${a.href}">Naar de Mini Roparun-pagina →</a></div></div>`;
+    el.innerHTML=`<img class="rdmascot" src="${a.img||'/roalddahl/img/mascot-kroon.png'}" alt=""><div class="body"><span class="tag">${esc(a.type)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${meta}<div class="act"><a class="btn btn-o" href="${a.href}">${esc(a.btn||'Naar de Mini Roparun-pagina →')}</a></div></div>`;
   } else if(a.mode==='big'){
     el.className='card big';
     el.innerHTML=`<div class="body"><span class="tag">${esc(a.type)}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${meta}<div class="act"><a class="btn btn-o" href="${DONATE}" target="_blank" rel="noopener">Doneer aan WeMove</a></div></div>`;
