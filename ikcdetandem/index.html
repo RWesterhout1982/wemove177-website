@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kerstdiner IKC De Tandem</title>
-<meta name="description" content="Ouders, schuif aan! Tijdens het kerstdiner van de kids op IKC De Tandem staat Roparun-team WeMove klaar met tosti's, warme soep en drankjes. Woensdag 16 december, 17:30–19:30.">
+<meta name="description" content="Ouders, schuif aan! Tijdens het kerstdiner van de kids op IKC De Tandem staat Roparun-team WeMove klaar met tosti's, warme soep en drankjes. Woensdag 16 december, 17:30–18:45.">
 <meta property="og:title" content="Ouders, schuif aan! · Kerstdiner IKC De Tandem × WeMove">
-<meta property="og:description" content="Woensdag 16 december, 17:30–19:30 in de crea. Tosti's, warme soep en drankjes, de opbrengst gaat naar de Roparun.">
+<meta property="og:description" content="Woensdag 16 december, 17:30–18:45 in de crea. Tosti's, warme soep en drankjes, de opbrengst gaat naar de Roparun.">
 <meta property="og:image" content="https://www.wemove177.nl/ikcdetandem/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,7 +205,7 @@ footer a{color:#fff;font-weight:600}
   <div class="wrap">
     <div class="info">
       <div class="icard"><div class="ic"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="32" rx="6" fill="#fff"/><path d="M6 18h36" stroke="#EC7D1F" stroke-width="3"/><rect x="14" y="5" width="5" height="10" rx="2.5" fill="#fff" stroke="#EC7D1F" stroke-width="2"/><rect x="29" y="5" width="5" height="10" rx="2.5" fill="#fff" stroke="#EC7D1F" stroke-width="2"/><text x="24" y="36" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="900" font-size="14" fill="#EC7D1F">16</text></svg></div>
-        <div class="tx"><h2>Woensdag 16 december</h2><p>17:30 – 19:30 uur</p></div></div>
+        <div class="tx"><h2>Woensdag 16 december</h2><p>17:30 – 18:45 uur</p></div></div>
       <div class="icard"><div class="ic"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 22s7.5-6.6 7.5-12.2A7.5 7.5 0 0 0 4.5 9.8C4.5 15.4 12 22 12 22z"/><circle cx="12" cy="9.8" r="2.8" fill="#EC7D1F"/></svg></div>
         <div class="tx"><h2>In de crea van de school</h2><p>IKC De Tandem, Oud-Beijerland</p></div></div>
       <div class="menu">
@@ -294,7 +294,7 @@ for(let i=0;i<24;i++){const x=25+i*50,y=14+Math.sin(i*0.52)*12+12;g+=`<circle cl
 document.getElementById('bulbs').innerHTML=g;
 
 /* aftelling naar wo 16 dec 2026 17:30 */
-const T0=new Date(2026,11,16,17,30), T1=new Date(2026,11,16,19,30);
+const T0=new Date(2026,11,16,17,30), T1=new Date(2026,11,16,18,45);
 function tick(){const now=new Date(),lab=document.getElementById('countLabel');
   if(now>=T1){lab.textContent='Bedankt dat jullie aanschoven!';['cD','cH','cM'].forEach(id=>document.getElementById(id).textContent='0');return}
   if(now>=T0){lab.textContent='Nu bezig! Schuif snel aan in de crea';['cD','cH','cM'].forEach(id=>document.getElementById(id).textContent='0');return}
